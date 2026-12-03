@@ -1,0 +1,9 @@
+# Tus videos y datos quedan solo en tu compu
+videos/**/*
+!videos/**/
+!videos/**/.gitkeep
+data/
+node_modules/
+.DS_Store
+Thumbs.db
+ediciones/

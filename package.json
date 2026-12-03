@@ -1,0 +1,13 @@
+{
+  "name": "panel-de-edicion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Panel local para revisar, comentar y aprobar los videos que edita Claude.",
+  "scripts": {
+    "start": "node server.js",
+    "pendientes": "node tools/pendientes.js",
+    "pedido": "node tools/pedido.js",
+    "demo": "node tools/demo.js"
+  },
+  "engines": { "node": ">=18" }
+}
