@@ -25,6 +25,17 @@ Se abre el panel en tu navegador. Dejá la ventana negra abierta
 mientras lo usás (si la cerrás, el panel se apaga).
 
 
+PARA DESINSTALAR (si algún día no lo querés más)
+-----------------------------------------------
+Doble clic en:
+  - Mac:     DESINSTALAR (Mac).command
+  - Windows: DESINSTALAR (Windows).bat
+
+Te pregunta antes de borrar cada programa (si alguno lo usás para otra
+cosa, contestá que no). Al final, llevá esta carpeta a la Papelera.
+Ojo: en la carpeta "videos" están tus videos; si los querés, movelos antes.
+
+
 SI LA COMPU NO TE DEJA ABRIR EL ARCHIVO
 ---------------------------------------
 Es normal la primera vez, porque el archivo no viene de una tienda oficial.
