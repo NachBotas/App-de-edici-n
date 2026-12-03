@@ -415,10 +415,31 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// Con --abrir (lo usan los archivos "ABRIR PANEL") se abre el navegador solo.
+const ABRIR = process.argv.includes('--abrir');
+const URL_PANEL = `http://localhost:${PORT}`;
+function abrirNavegador() {
+  const cmd = process.platform === 'darwin' ? `open "${URL_PANEL}"`
+    : process.platform === 'win32' ? `start "" "${URL_PANEL}"`
+      : `xdg-open "${URL_PANEL}"`;
+  require('child_process').exec(cmd, () => {});
+}
+
+server.on('error', (e) => {
+  if (e.code !== 'EADDRINUSE') throw e;
+  console.log(`\n  El panel ya estaba abierto en otra ventana → ${URL_PANEL}\n`);
+  if (ABRIR) abrirNavegador();
+  setTimeout(() => process.exit(0), 800);
+});
+
 store.ensureDirs();
 server.listen(PORT, HOST, () => {
   const where = HOST === '0.0.0.0' ? 'localhost' : HOST;
   console.log(`\n  Panel de edición listo → http://${where === '127.0.0.1' ? 'localhost' : where}:${PORT}\n`);
   console.log(`  Videos para revisar:  ${path.relative(process.cwd(), store.DIRS.revision) || '.'}`);
   console.log(`  Aprobados se copian a: ${path.relative(process.cwd(), store.DIRS.aprobados) || '.'}\n`);
+  if (ABRIR) {
+    console.log('  No cierres esta ventana mientras uses el panel.\n');
+    abrirNavegador();
+  }
 });

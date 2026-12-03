@@ -1,0 +1,45 @@
+PANEL DE EDICIÓN · CÓMO EMPEZAR
+================================
+
+Son dos pasos. No hace falta escribir comandos.
+
+
+PASO 1 · INSTALAR (una sola vez)
+--------------------------------
+Doble clic en:
+  - Mac:     INSTALAR (Mac).command
+  - Windows: INSTALAR (Windows).bat
+
+Se abre una ventana negra que instala todo sola (10 a 20 minutos).
+Al final te pide iniciar sesión en Claude con tu cuenta: seguí los
+pasos en el navegador y, cuando termine, escribí /exit y Enter.
+
+
+PASO 2 · ABRIR EL PANEL (cada vez que lo uses)
+----------------------------------------------
+Doble clic en:
+  - Mac:     ABRIR PANEL (Mac).command
+  - Windows: ABRIR PANEL (Windows).bat
+
+Se abre el panel en tu navegador. Dejá la ventana negra abierta
+mientras lo usás (si la cerrás, el panel se apaga).
+
+
+SI LA COMPU NO TE DEJA ABRIR EL ARCHIVO
+---------------------------------------
+Es normal la primera vez, porque el archivo no viene de una tienda oficial.
+
+Mac ("no se puede abrir porque proviene de un desarrollador no identificado"):
+  1. Tocá "OK" o "Listo".
+  2. Abrí Ajustes del Sistema > Privacidad y seguridad.
+  3. Bajá hasta el final y tocá "Abrir igualmente". Confirmá.
+  (En Macs más viejas alcanza con clic derecho sobre el archivo > Abrir > Abrir.)
+
+Windows ("Windows protegió su PC"):
+  Tocá "Más información" y después "Ejecutar de todas formas".
+
+
+¿ALGO NO ANDA?
+--------------
+Sacale una captura a la ventana negra y mandásela a Claude.
+La guía completa está en README.md.

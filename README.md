@@ -12,7 +12,16 @@ En **Estilos** guardás carpetas de referencias ("Anuncios Cyber", "Podcast", "R
 
 ---
 
-## Instalación (una sola vez)
+## La forma fácil (doble clic)
+
+1. **Una sola vez**: doble clic en `INSTALAR (Mac).command` o `INSTALAR (Windows).bat`. Instala todo solo y al final te pide iniciar sesión en Claude.
+2. **Cada vez que lo uses**: doble clic en `ABRIR PANEL (Mac).command` o `ABRIR PANEL (Windows).bat`. Se abre el panel en el navegador.
+
+Si la compu no te deja abrir el archivo, mirá `LEEME PRIMERO.txt`.
+
+Lo que sigue es la instalación paso a paso, por si preferís hacerla a mano.
+
+## Instalación a mano (una sola vez)
 
 Necesitás tres cosas en tu compu: **Node.js**, **ffmpeg** y **Claude Code**.
 
