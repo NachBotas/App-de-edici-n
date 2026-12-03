@@ -45,7 +45,9 @@ mkdir -p "$DIR/data"
 cd "$DIR" || exit 1
 nohup node server.js >> "$DIR/data/panel.log" 2>&1 &
 
-for _ in $(seq 1 60); do
+# Esperar hasta 60 s: la primera vez la Mac puede estar pidiendo permiso
+# para leer el Escritorio o Documentos, y el panel queda frenado hasta que respondas.
+for _ in $(seq 1 240); do
   curl -fs -o /dev/null "$URL/api/videos" && break
   sleep 0.25
 done
@@ -53,5 +55,5 @@ done
 if curl -fs -o /dev/null "$URL/api/videos"; then
   open "$URL"
 else
-  aviso "El panel no pudo arrancar. Mandale a Claude el archivo data/panel.log de la carpeta del panel."
+  aviso "El panel no pudo arrancar. Si la Mac te pidió permiso para acceder al Escritorio o a Documentos, tocá Permitir y volvé a abrir la app. Si no, abrí Ajustes del Sistema > Privacidad y seguridad > Archivos y carpetas y activá Escritorio para Panel de edicion. Si sigue sin andar, mandale a Claude una captura."
 fi
