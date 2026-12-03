@@ -57,5 +57,6 @@ pausa "Apretá Enter para seguir…"
 claude
 
 echo
-echo "  ¡Listo! Desde ahora, para usar el panel abrí 'ABRIR PANEL (Mac).command'."
+echo "  ¡Listo! Desde ahora, para usar el panel abrí la app 'Panel de edición'"
+echo "  (está en esta misma carpeta; podés arrastrarla al Dock)."
 pausa "Apretá Enter para cerrar."

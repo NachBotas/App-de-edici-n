@@ -17,12 +17,13 @@ pasos en el navegador y, cuando termine, escribí /exit y Enter.
 
 PASO 2 · ABRIR EL PANEL (cada vez que lo uses)
 ----------------------------------------------
-Doble clic en:
-  - Mac:     ABRIR PANEL (Mac).command
-  - Windows: ABRIR PANEL (Windows).bat
-
-Se abre el panel en tu navegador. Dejá la ventana negra abierta
-mientras lo usás (si la cerrás, el panel se apaga).
+  - Mac:     doble clic en la app "Panel de edición" (el ícono negro con el
+             botón de play). Podés arrastrarla al Dock para tenerla a mano.
+             No muestra ventanas negras: abre el panel en tu navegador.
+             Para apagarlo: botón "Apagar" arriba a la derecha del panel.
+             La app tiene que quedar dentro de esta carpeta.
+  - Windows: doble clic en ABRIR PANEL (Windows).bat. Dejá la ventana negra
+             abierta mientras lo usás (si la cerrás, el panel se apaga).
 
 
 PARA DESINSTALAR (si algún día no lo querés más)

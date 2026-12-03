@@ -1,0 +1,57 @@
+#!/bin/bash
+# App "Panel de edición" para Mac: prende el panel en segundo plano y lo abre en el navegador.
+# Para apagarlo: botón "Apagar" arriba a la derecha del panel.
+
+for p in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin"; do
+  [ -d "$p" ] && PATH="$p:$PATH"
+done
+export PATH
+
+URL="http://localhost:4321"
+CONF="$HOME/Library/Application Support/Panel de edicion"
+mkdir -p "$CONF"
+
+aviso() {
+  osascript -e "display dialog \"$1\" with title \"Panel de edición\" buttons {\"OK\"} default button 1" >/dev/null 2>&1
+}
+
+# Si ya está prendido, solo abrir el navegador.
+if curl -fs -o /dev/null "$URL/api/videos"; then
+  open "$URL"
+  exit 0
+fi
+
+# Carpeta del panel: la que tiene a esta app adentro, la última usada, o preguntar.
+DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+[ -f "$DIR/server.js" ] || DIR="$(cat "$CONF/carpeta" 2>/dev/null)"
+if [ ! -f "$DIR/server.js" ]; then
+  DIR="$(osascript -e 'POSIX path of (choose folder with prompt "Elegí la carpeta del Panel de edición (la que tiene el archivo LEEME PRIMERO.txt)")' 2>/dev/null)"
+  DIR="${DIR%/}"
+  if [ ! -f "$DIR/server.js" ]; then
+    [ -n "$DIR" ] && aviso "Esa no es la carpeta del panel. Elegí la que tiene el archivo LEEME PRIMERO.txt."
+    exit 1
+  fi
+fi
+printf '%s' "$DIR" > "$CONF/carpeta"
+
+# ¿Falta instalar lo necesario?
+if ! command -v node >/dev/null 2>&1; then
+  r="$(osascript -e 'button returned of (display dialog "Antes de usar el panel hay que instalar lo que necesita. Es una sola vez y tarda unos minutos." with title "Panel de edición" buttons {"Ahora no", "Instalar"} default button 2)' 2>/dev/null)"
+  [ "$r" = "Instalar" ] && open "$DIR/INSTALAR (Mac).command"
+  exit 0
+fi
+
+mkdir -p "$DIR/data"
+cd "$DIR" || exit 1
+nohup node server.js >> "$DIR/data/panel.log" 2>&1 &
+
+for _ in $(seq 1 60); do
+  curl -fs -o /dev/null "$URL/api/videos" && break
+  sleep 0.25
+done
+
+if curl -fs -o /dev/null "$URL/api/videos"; then
+  open "$URL"
+else
+  aviso "El panel no pudo arrancar. Mandale a Claude el archivo data/panel.log de la carpeta del panel."
+fi

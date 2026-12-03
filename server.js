@@ -285,6 +285,13 @@ async function apiClaude(req, res, parts) {
 
 async function api(req, res, parts, url) {
   if (parts[0] === 'claude') return apiClaude(req, res, parts);
+  // POST /api/apagar  -> apaga el panel (botón "Apagar")
+  if (parts[0] === 'apagar' && req.method === 'POST') {
+    claude.frenar();
+    json(res, 200, { ok: true });
+    setTimeout(() => process.exit(0), 300);
+    return;
+  }
   if (['fs', 'estilos', 'pedidos'].includes(parts[0])) {
     const handled = await apiExtra(req, res, parts, url);
     if (handled !== false) return;

@@ -15,7 +15,9 @@ En **Estilos** guardás carpetas de referencias ("Anuncios Cyber", "Podcast", "R
 ## La forma fácil (doble clic)
 
 1. **Una sola vez**: doble clic en `INSTALAR (Mac).command` o `INSTALAR (Windows).bat`. Instala todo solo y al final te pide iniciar sesión en Claude.
-2. **Cada vez que lo uses**: doble clic en `ABRIR PANEL (Mac).command` o `ABRIR PANEL (Windows).bat`. Se abre el panel en el navegador.
+2. **Cada vez que lo uses**:
+   - **Mac**: doble clic en la app **Panel de edición**. Abre el panel en el navegador sin ventanas negras. Se apaga con el botón **Apagar** del panel. La app tiene que quedar dentro de esta carpeta.
+   - **Windows**: doble clic en `ABRIR PANEL (Windows).bat`.
 
 Si la compu no te deja abrir el archivo, mirá `LEEME PRIMERO.txt`.
 

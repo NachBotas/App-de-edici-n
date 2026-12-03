@@ -161,8 +161,22 @@ function topNav(active, extra = '') {
       </nav>
       <div class="spacer"></div>
       ${extra}
+      <button class="link" data-apagar title="Apagar el panel">Apagar</button>
     </header>`;
 }
+
+document.addEventListener('click', async (e) => {
+  if (!e.target.closest('[data-apagar]')) return;
+  const ocupado = typeof corriendo === 'function' && corriendo();
+  if (!confirm(ocupado ? 'Claude está editando. Si apagás el panel, se frena. ¿Apagar igual?' : '¿Apagar el panel?')) return;
+  try { await fetch('/api/apagar', { method: 'POST' }); } catch {}
+  document.body.innerHTML = `
+    <main class="empty" style="padding-top:120px">
+      <h2>Panel <em>apagado</em></h2>
+      <p>Para volver a usarlo, abrí la app <b>Panel de edición</b>.</p>
+      <p class="muted small">Ya podés cerrar esta pestaña.</p>
+    </main>`;
+});
 
 window.addEventListener('hashchange', () => { closeModal(); render(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 4000);
