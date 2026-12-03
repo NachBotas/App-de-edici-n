@@ -52,6 +52,15 @@ Hablale al usuario en español rioplatense, simple y sin tecnicismos: no es prog
   punto por punto. Eso le aparece al usuario arriba de los comentarios.
 - Si un comentario no se entiende, preguntale al usuario antes de exportar.
 
+## Modo automático (lanzado desde el panel)
+
+Cuando el mensaje dice que te hablan "desde el panel de edición en modo automático", el usuario
+no puede contestarte mientras trabajás: no hagas preguntas. Decidí lo más razonable, seguí y
+explicalo en las `notas` del `.json` de cada video. Solo tenés permitido lo que figura en
+`config/permisos-claude.json` (ffmpeg, ffprobe, leer y escribir archivos dentro de esta carpeta
+y las herramientas del panel). Si te falta algo (por ejemplo whisper para transcribir), no lo
+instales: hacé lo que puedas y avisalo en tu resumen final.
+
 ## Reglas
 
 - **Nunca** pises ni borres una versión existente: siempre una versión nueva (`_v2`, `_v3`…).

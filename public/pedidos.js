@@ -106,13 +106,14 @@ function mountPedido() {
             <textarea id="instr" rows="6" placeholder="Ej: separá cada crudo en hook, cuerpo y CTA, y armá 4 versiones con hooks distintos. Formato 9:16, subtítulos como en las referencias."></textarea>
             <button class="icon-btn mic" id="instr-mic" title="Dictar" aria-label="Dictar">${ICON.mic}</button>
           </div>
+          <div data-lanzador="pedidos" data-sin-boton></div>
           <div id="resumen" class="resumen"></div>
           <button class="btn dark block" id="enviar">Mandar a Claude</button>
           <div id="enviado"></div>
         </section>
       </div>
       <section class="pedidos">
-        <h2>Pedidos</h2>
+        <div class="pedidos-head"><h2>Pedidos</h2><div id="retomar"></div></div>
         <div id="pedidos-list"></div>
       </section>
     </main>`;
@@ -203,7 +204,9 @@ function renderResumen() {
   el.innerHTML = n
     ? `${n === P.videos.length && n > 1 ? 'Lote de' : ''} <b>${n} video${n === 1 ? '' : 's'}</b> · ${estilo ? `estilo <b>${esc(estilo.nombre)}</b>` : 'sin referencia'}`
     : '<span class="muted">Elegí al menos un video</span>';
-  $('#enviar').disabled = !n;
+  const btn = $('#enviar');
+  btn.disabled = !n;
+  btn.textContent = CL.disponible === false ? 'Guardar pedido' : corriendo() ? 'Guardar pedido (Claude está ocupado)' : 'Mandar a Claude';
 }
 
 async function enviarPedido() {
@@ -217,12 +220,19 @@ async function enviarPedido() {
     $('#instr').value = '';
     P.enviado = p.id;
     await refresh(true);
-    $('#enviado').innerHTML = `
-      <div class="callout">
-        <b>Pedido guardado.</b> Ahora decile a Claude:
-        <div class="copy-row"><code id="frase">Hacé los pedidos pendientes del panel</code><button class="btn ghost sm" id="copiar">Copiar</button></div>
-      </div>`;
-    $('#copiar').onclick = () => navigator.clipboard.writeText($('#frase').textContent).then(() => toast('Copiado'));
+    if (CL.disponible && !corriendo()) {
+      const ok = await lanzarClaude('pedidos');
+      $('#enviado').innerHTML = ok ? '<div class="callout"><b>¡Listo!</b> Claude arrancó. Podés seguir el progreso abajo a la derecha; los videos te aparecen en Revisión.</div>' : '';
+    } else if (CL.disponible) {
+      $('#enviado').innerHTML = '<div class="callout"><b>Pedido guardado.</b> Claude está con otra cosa: cuando termine, tocá “Mandar pendientes a Claude” acá abajo.</div>';
+    } else {
+      $('#enviado').innerHTML = `
+        <div class="callout">
+          <b>Pedido guardado.</b> Ahora abrí Claude Code en esta carpeta y decile:
+          <div class="copy-row"><code id="frase">Hacé los pedidos pendientes del panel</code><button class="btn ghost sm" id="copiar">Copiar</button></div>
+        </div>`;
+      $('#copiar').onclick = () => navigator.clipboard.writeText($('#frase').textContent).then(() => toast('Copiado'));
+    }
   } catch (e) { toast(e.message, 'err'); }
   finally { renderResumen(); }
 }
@@ -232,6 +242,10 @@ function updatePedido() {
   renderResumen();
   const box = $('#pedidos-list');
   if (!box) return;
+  const nPend = (DB.pedidos || []).filter((p) => p.estado === 'pendiente').length;
+  $('#retomar').innerHTML = nPend && CL.disponible && !corriendo()
+    ? `<button class="btn ghost sm" id="retomar-btn">Mandar ${nPend === 1 ? 'el pendiente' : `los ${nPend} pendientes`} a Claude</button>` : '';
+  if ($('#retomar-btn')) $('#retomar-btn').onclick = () => lanzarClaude('pedidos');
   const list = [...(DB.pedidos || [])].sort((a, b) => b.creado.localeCompare(a.creado));
   if (!list.length) { box.innerHTML = '<p class="muted">Todavía no mandaste ningún pedido.</p>'; return; }
   box.innerHTML = list.map((p) => {

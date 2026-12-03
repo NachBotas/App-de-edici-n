@@ -1,0 +1,17 @@
+{
+  "_explicacion": "Lo que Claude puede hacer cuando lo lanzás desde el panel. Todo lo que no esté en la lista se le niega automáticamente. Puede crear y editar archivos solo dentro de esta carpeta; las carpetas de crudos y referencias que elijas en el panel las puede leer.",
+  "permitidos": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(ffmpeg:*)",
+    "Bash(ffprobe:*)",
+    "Bash(mkdir:*)",
+    "Bash(ls:*)",
+    "Bash(npm run pendientes:*)",
+    "Bash(npm run pedido:*)",
+    "Bash(whisper:*)"
+  ]
+}

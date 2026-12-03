@@ -2,8 +2,8 @@
 
 Un panel en tu compu para trabajar con Claude como si fuera tu editor:
 
-1. **Nuevo pedido**: elegís la carpeta con los videos en crudo (todos o algunos), un estilo de referencia y escribís o dictás qué querés.
-2. **Claude edita** y los videos te aparecen solos en **Revisión**.
+1. **Nuevo pedido**: elegís la carpeta con los videos en crudo (todos o algunos), un estilo de referencia, la sesión de Claude (nueva o una anterior) y escribís o dictás qué querés.
+2. Apretás **Mandar a Claude**: arranca solo, ves en vivo lo que va haciendo y los videos te aparecen en **Revisión**.
 3. **Revisás**: pausás en el momento justo, dibujás encima, comentás por minuto o por tramo, y marcás ✓ Bien / ✗ Mal.
 4. **Aprobado** o **Hacer de nuevo**. Claude lee tus comentarios y te devuelve la v2.
 5. Los aprobados se copian a `videos/aprobados/`, listos para subir.
@@ -41,7 +41,7 @@ Necesitás tres cosas en tu compu: **Node.js**, **ffmpeg** y **Claude Code**.
 En la Terminal (o PowerShell):
 
 ```bash
-git clone https://github.com/NachBotas/App-de-edici-n.git
+git clone -b claude/awesome-ritchie-kkyd36 https://github.com/NachBotas/App-de-edici-n.git
 ```
 
 ```bash
@@ -52,7 +52,9 @@ Si no tenés `git`, en GitHub tocá **Code → Download ZIP** y descomprimilo.
 
 ### Claude Code
 
-Instalá Claude Code (la app de escritorio de Claude, pestaña **Code**, o la terminal) y abrilo **en la carpeta `App-de-edici-n`**. Claude lee el archivo `CLAUDE.md` y ya sabe cómo funciona todo el circuito.
+Instalá Claude Code para la terminal (instrucciones en https://claude.com/claude-code) e iniciá sesión una vez con tu cuenta de Claude, escribiendo `claude` en la Terminal. El panel lo usa para editar en automático con **tu plan de Claude**: no hace falta clave de API ni se paga nada aparte.
+
+Claude lee el archivo `CLAUDE.md` de esta carpeta y ya sabe cómo funciona todo el circuito.
 
 ---
 
@@ -66,15 +68,20 @@ npm start
 
 Abrí http://localhost:4321 en el navegador.
 
-Para mandar trabajo, armá un **Nuevo pedido** en el panel y después decile a Claude:
+- **Mandar trabajo**: armá un **Nuevo pedido**, elegí la sesión y apretá **Mandar a Claude**.
+- **Correcciones**: cuando marques videos con **Hacer de nuevo**, en Revisión aparece **Mandar correcciones a Claude**.
+- **Sesión nueva o anterior**: con una sesión anterior, Claude sigue la conversación donde la dejó y se acuerda de lo que hablaron (ideal para un mismo cliente o estilo). Ponele nombre a las sesiones nuevas para encontrarlas fácil.
+- Mientras trabaja, abajo a la derecha ves qué está haciendo y lo podés **frenar**.
 
-> Hacé los pedidos pendientes del panel
+Cuando Claude trabaja en automático solo puede usar ffmpeg y las herramientas del panel. Trabaja en esta carpeta y lee las carpetas de crudos y referencias que elegiste (tiene indicado no modificar tus crudos). Todo lo demás se le niega solo. La lista de permisos está en `config/permisos-claude.json`.
 
-Cuando marques videos con **Hacer de nuevo**, decile:
-
-> Corregí lo que marqué en el panel
+Si preferís hacerlo a mano, abrí Claude Code en esta carpeta y decile *"Hacé los pedidos pendientes del panel"* o *"Corregí lo que marqué en el panel"*.
 
 ¿Querés probarlo sin videos propios? Corré `npm run demo` y aparecen videos de prueba.
+
+## Pasárselo a otra persona
+
+Cualquiera puede instalarlo siguiendo esta misma guía. Cada persona usa **su propia cuenta de Claude** y tiene sus propios videos, comentarios y estilos: no se comparte nada entre compus.
 
 ### Atajos del revisor
 

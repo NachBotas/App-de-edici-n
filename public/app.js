@@ -256,6 +256,12 @@ function renderQueue() {
           ${proyectos.length ? `<select id="proyecto" aria-label="Proyecto"><option value="">Todos los proyectos</option>${proyectos.map((p) => `<option ${p === filtroProyecto ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
         </div>
       </div>
+      ${count.rehacer ? `
+        <div class="redo-bar panel">
+          <div class="redo-txt"><b>${count.rehacer} video${count.rehacer === 1 ? '' : 's'} esperando correcciones</b>
+            <div class="muted small">Claude lee tus comentarios y dibujos y te devuelve versiones nuevas.</div></div>
+          <div class="redo-launch" data-lanzador="correcciones" data-boton="Mandar correcciones a Claude"></div>
+        </div>` : ''}
       ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : emptyState(vids.length)}
     </main>`;
 
@@ -302,7 +308,7 @@ function card(video) {
         <a class="card-title" href="${href}">${esc(video.titulo)}</a>
         <div class="card-meta"><span class="dot ${st.cls}"></span>${st.label}${video.proyecto ? ` · ${esc(video.proyecto)}` : ''}</div>
         ${pend ? `<div class="card-note">${pend} comentario${pend > 1 ? 's' : ''} pendiente${pend > 1 ? 's' : ''}</div>` : ''}
-        ${ver.notas ? `<div class="card-claude" title="${esc(ver.notas)}"><b>Claude:</b> ${esc(ver.notas)}</div>` : ''}
+        ${ver.notas ? `<div class="card-claude" title="${esc(ver.notas)}"><span class="clamp"><b>Claude:</b> ${esc(ver.notas)}</span></div>` : ''}
         <div class="card-actions">${actions}</div>
       </div>
     </article>`;

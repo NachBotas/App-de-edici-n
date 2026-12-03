@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const store = require('./lib/store');
+const claude = require('./lib/claude');
 
 const PORT = Number(process.env.PORT) || 4321;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -264,7 +265,26 @@ async function apiExtra(req, res, parts, url) {
   return false;
 }
 
+async function apiClaude(req, res, parts) {
+  // GET /api/claude  -> ¿está instalado?, sesiones y trabajo actual
+  if (parts.length === 1 && req.method === 'GET') {
+    const det = await claude.detectar();
+    const db = store.load();
+    return json(res, 200, { ...det, sesiones: det.disponible ? claude.listarSesiones(db) : [], trabajo: claude.estadoTrabajo() });
+  }
+  // POST /api/claude/correr  { tarea, sesion, nombre, mensaje }
+  if (parts[1] === 'correr' && req.method === 'POST') {
+    const body = await readBody(req);
+    if (!['pedidos', 'correcciones', 'todo'].includes(body.tarea)) throw httpError(400, 'Tarea inválida');
+    return json(res, 202, await claude.correr(body));
+  }
+  // POST /api/claude/frenar
+  if (parts[1] === 'frenar' && req.method === 'POST') return json(res, 200, claude.frenar());
+  throw httpError(404, 'Ruta no encontrada');
+}
+
 async function api(req, res, parts, url) {
+  if (parts[0] === 'claude') return apiClaude(req, res, parts);
   if (['fs', 'estilos', 'pedidos'].includes(parts[0])) {
     const handled = await apiExtra(req, res, parts, url);
     if (handled !== false) return;
