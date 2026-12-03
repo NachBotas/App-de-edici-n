@@ -25,7 +25,14 @@ Hablale al usuario en español rioplatense, simple y sin tecnicismos: no es prog
      por subtítulo, ritmo de cortes, zooms, transiciones, música, efectos, colores y gráficos.
      Si la carpeta cambió (hay archivos nuevos), actualizá el análisis.
    - La descripción que escribió el usuario manda por sobre tu análisis.
-3. Editá cada video con ffmpeg (y Whisper u otra herramienta para transcribir si hace falta).
+3. Editá cada video con ffmpeg. Para transcribir (subtítulos, buscar frases para cortar) usá Whisper:
+   ```bash
+   whisper "<video>" --model small --language Spanish --word_timestamps True --output_format json --output_dir "ediciones/<proyecto>/<nombre>"
+   ```
+   El `.json` trae cada palabra con su tiempo: con eso armás subtítulos palabra por palabra o por frase
+   (un `.ass` quemado con ffmpeg para controlar tipografía, color y posición). Usá `--model medium` si
+   la calidad del audio es mala. Si `whisper` no está instalado, avisale al usuario que siga la guía
+   del README ("Subtítulos: instalar Whisper") o que corra `npm run verificar`.
    Si el pedido dice "varias versiones", cada versión es un video distinto con nombre propio.
 4. **Entregá** en `videos/revision/<proyecto>/<nombre>_v1.mp4` (H.264 + AAC, `-pix_fmt yuv420p`,
    `-movflags +faststart`). Junto a cada video dejá `<nombre>_v1.json`:

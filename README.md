@@ -38,23 +38,50 @@ Necesitás tres cosas en tu compu: **Node.js**, **ffmpeg** y **Claude Code**.
 
 ### Bajar el panel
 
-En la Terminal (o PowerShell):
+Descomprimí el archivo `panel-de-edicion.zip` donde quieras (por ejemplo en Documentos). Queda una carpeta `panel-de-edicion`.
 
-```bash
-git clone -b claude/awesome-ritchie-kkyd36 https://github.com/NachBotas/App-de-edici-n.git
-```
+Para abrir la Terminal **dentro de esa carpeta**:
+- **Mac**: abrí Terminal, escribí `cd ` (con un espacio al final), arrastrá la carpeta a la ventana y apretá Enter.
+- **Windows**: abrí la carpeta en el Explorador, hacé clic en la barra de dirección de arriba, escribí `powershell` y apretá Enter.
 
-```bash
-cd App-de-edici-n
-```
+Todos los comandos de esta guía se escriben ahí.
 
-Si no tenés `git`, en GitHub tocá **Code → Download ZIP** y descomprimilo.
+> ¿Tenés acceso al repositorio de GitHub? También podés bajarlo con
+> `git clone -b claude/awesome-ritchie-kkyd36 https://github.com/NachBotas/App-de-edici-n.git`
 
 ### Claude Code
 
 Instalá Claude Code para la terminal (instrucciones en https://claude.com/claude-code) e iniciá sesión una vez con tu cuenta de Claude, escribiendo `claude` en la Terminal. El panel lo usa para editar en automático con **tu plan de Claude**: no hace falta clave de API ni se paga nada aparte.
 
 Claude lee el archivo `CLAUDE.md` de esta carpeta y ya sabe cómo funciona todo el circuito.
+
+### Subtítulos: instalar Whisper
+
+Whisper es un programa gratis que escucha el video y escribe lo que se dice, con el tiempo exacto de cada palabra. Claude lo usa para hacer subtítulos y para encontrar dónde cortar. Corre en tu compu, sin pagar nada. Es opcional: sin Whisper el panel funciona igual, pero Claude no puede hacer subtítulos.
+
+**Mac** (con Homebrew, que ya instalaste para ffmpeg):
+
+```bash
+brew install openai-whisper
+```
+
+**Windows**:
+
+1. Instalá Python desde https://www.python.org/downloads/. En la primera pantalla del instalador **tildá "Add python.exe to PATH"** antes de tocar "Install Now".
+2. Cerrá y volvé a abrir PowerShell, y escribí:
+   ```bash
+   pip install -U openai-whisper
+   ```
+
+La instalación tarda unos minutos. La primera vez que Claude transcriba, Whisper baja su "modelo de idioma" (unos 500 MB); después ya no hace falta internet para transcribir.
+
+### Revisar que esté todo
+
+```bash
+npm run verificar
+```
+
+Te dice qué está instalado y, si falta algo, cómo instalarlo.
 
 ---
 
